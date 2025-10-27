@@ -92,8 +92,9 @@ function main()
     savefig(plt, "output/line_point.png")
     println("Gráfico guardado!")
 end
-
+"""
 # --- Ejecutar solo si se corre directamente ---
 if !isinteractive()
     main()
 end
+"""

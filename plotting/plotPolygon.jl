@@ -103,8 +103,9 @@ function main()
     savefig(plt, "output/polygon_method_2.png")
     println("Gráfico guardado!")
 end
-
+"""
 # --- Ejecutar solo si se corre directamente ---
 if !isinteractive()
     main()
 end
+"""

@@ -51,8 +51,9 @@ function main()
     println("Gráfico guardado!")
 
 end
-
+"""
 # Ejecuta main() solo cuando se corre este archivo directamente
 if !isinteractive()
     main()
 end
+"""
