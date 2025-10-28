@@ -133,31 +133,24 @@ function convex_hull(P::AbstractMatrix{<:Real};
     return return_indices ? (CH, stack_idx) : CH
 end
 
-function main(nro::Int)
-    # Archivo donde se guardarán los resultados
-    open("project/tiempo_ejecucion.txt", "w") do file
-        # Cabecera del archivo
-        println(file, "Cantidad de puntos (cant), Tiempo de ejecución (s)")
+"""
+function main()
+    P = matrixRandomPoints(50; range=(-10,10))     
+    plt = plot_points(P; ms=7, mcolor=:blue, title="Poligono simple")
 
-        # Repetir nro veces
-        for i in 1:nro
-            cant = 50 * i  # Aumentar la cantidad de puntos con cada iteración
+    CH = convex_hull(P; collinear=:drop, ccw=true)  # mx2 listo para graficar
+    # Si alguna vez necesitas rastrear índices originales:
+    #CH, idxs = convex_hull(P; collinear=:drop, ccw=true, return_indices=true)
+    plt2 = plot_polygon(CH; close=true, fill=true)
 
-            # Generar puntos aleatorios
-            P = matrixRandomPoints(cant; range=(-10, 10))
-            
-            # Medir tiempo de ejecución
-            time_taken = @belapsed convex_hull($P; collinear=:drop, ccw=true)  # Usa $P para evitar problemas con variables globales
-            
-            # Guardar el tiempo en el archivo
-            println(file, "$cant, $time_taken")
-        end
-    end
-    
-    println("Tiempo de ejecución guardado en tiempo_ejecucion.txt")
+    savefig(plt, "output/poligono_simple.png")
+    println("Gráfico guardado!")
+    savefig(plt2, "output/convex_hull.png")
+    println("Gráfico guardado!")
 end
 
 # Ejecuta main() solo cuando se corre este archivo directamente
 if !isinteractive()
-    main(10)
+    main()
 end
+"""
