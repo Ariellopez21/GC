@@ -30,7 +30,7 @@ Distancia euclidiana al cuadrado entre `a` y `b`. Útil para comparar sin usar r
 @inline dist2(a, b) = (a[1]-b[1])^2 + (a[2]-b[2])^2
 
 """
-    convex_hull(P::AbstractMatrix{<:Real};
+    convexHull(P::AbstractMatrix{<:Real};
                 collinear::Symbol = :drop,
                 return_indices::Bool = false,
                 ccw::Bool = true)
@@ -51,12 +51,12 @@ Notas:
 - Si `length(P) < 3`, retorna los puntos únicos.
 - Complejidad: O(n log n).
 """
-function convex_hull(P::AbstractMatrix{<:Real};
+function convexHull(P::AbstractMatrix{<:Real};
                      collinear::Symbol = :drop,
                      return_indices::Bool = false,
                      ccw::Bool = true)
 
-    @assert size(P,2) == 2 "convex_hull: se espera una matriz nx2."
+    @assert size(P,2) == 2 "convexHull: se espera una matriz nx2."
     n = size(P,1)
     n == 0 && return return_indices ? (similar(P,0,2), Int[]) : similar(P,0,2)
 
@@ -133,19 +133,19 @@ function convex_hull(P::AbstractMatrix{<:Real};
     return return_indices ? (CH, stack_idx) : CH
 end
 
-"""
+
 function main()
     P = matrixRandomPoints(50; range=(-10,10))     
     plt = plot_points(P; ms=7, mcolor=:blue, title="Poligono simple")
 
-    CH = convex_hull(P; collinear=:drop, ccw=true)  # mx2 listo para graficar
+    CH = convexHull(P; collinear=:drop, ccw=true)  # mx2 listo para graficar
     # Si alguna vez necesitas rastrear índices originales:
-    #CH, idxs = convex_hull(P; collinear=:drop, ccw=true, return_indices=true)
+    #CH, idxs = convexHull(P; collinear=:drop, ccw=true, return_indices=true)
     plt2 = plot_polygon(CH; close=true, fill=true)
 
     savefig(plt, "output/poligono_simple.png")
     println("Gráfico guardado!")
-    savefig(plt2, "output/convex_hull.png")
+    savefig(plt2, "output/convexHull.png")
     println("Gráfico guardado!")
 end
 
@@ -153,4 +153,4 @@ end
 if !isinteractive()
     main()
 end
-"""
+

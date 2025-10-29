@@ -19,7 +19,7 @@ function executionTime(nro::Int)
             P = matrixRandomPoints(cant; range=(-10, 10))
             
             # Medir tiempo de ejecución
-            time_taken = @belapsed convex_hull($P; collinear=:drop, ccw=true)  # Usa $P para evitar problemas con variables globales
+            time_taken = @belapsed convexHull($P; collinear=:drop, ccw=true)  # Usa $P para evitar problemas con variables globales
             
             # Guardar el tiempo en el archivo
             println(file, "$cant, $time_taken")

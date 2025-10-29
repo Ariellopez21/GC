@@ -28,7 +28,7 @@ function plotComplexity(file_path::String)
     plot(puntos, tiempos, seriestype = :line, label="Tiempo de ejecución", xlabel="Cantidad de puntos", ylabel="Tiempo (segundos)", title="Complejidad del Algoritmo de Graham", linewidth=2)
 
     # Agregar la línea teórica n*log(n)
-    nlogn = [x * log(x) / 1500000 for x in puntos]  # Calcular n*log(n) para cada valor de 'puntos'
+    nlogn = [x * log(x) / 1800000 for x in puntos]  # Calcular n*log(n) para cada valor de 'puntos'
     plot!(puntos, nlogn, label="Orden nlog(n)", linewidth=2, linestyle=:dash)
 
     # Ajustar el gráfico para ver la relación de complejidad
