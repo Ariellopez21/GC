@@ -30,7 +30,7 @@ function executionTime(nro::Int)
 end
 
 function main()
-    #executionTime(150)
+    executionTime(150)
     plotComplexity("time/time_execution.txt")
 end
 

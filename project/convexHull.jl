@@ -4,6 +4,7 @@
 using BenchmarkTools
 using Plots
 include("../basicUtils/matrixRandomPoints.jl")
+include("../basicUtils/randPoints.jl")
 include("../plotting/plotPoints.jl")
 include("../plotting/plotPolygon.jl")
 
@@ -135,7 +136,8 @@ end
 
 
 function main()
-    P = matrixRandomPoints(50; range=(-10,10))     
+    P = matrixRandomPoints(25; range=(-100,100))     
+    #P = matrixRand(25;range=10)
     plt = plot_points(P; ms=7, mcolor=:blue, title="Poligono simple")
 
     CH = convexHull(P; collinear=:drop, ccw=true)  # mx2 listo para graficar
@@ -143,9 +145,9 @@ function main()
     #CH, idxs = convexHull(P; collinear=:drop, ccw=true, return_indices=true)
     plt2 = plot_polygon(CH; close=true, fill=true)
 
-    savefig(plt, "output/poligono_simple.png")
+    savefig(plt, "output/01poligono_simple.png")
     println("Gráfico guardado!")
-    savefig(plt2, "output/convexHull.png")
+    savefig(plt2, "output/01convexHull.png")
     println("Gráfico guardado!")
 end
 

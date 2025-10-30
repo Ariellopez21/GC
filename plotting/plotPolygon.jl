@@ -39,7 +39,7 @@ function plot_polygon(P::AbstractMatrix{<:Real};
     lims = (-m - pad, m + pad)
 
     plt = plot(xlims=lims, ylims=lims, aspect_ratio=:equal,
-               legend=:topright, title="Polígono simple")
+               legend=:bottomright, title="Polígono simple")
 
     # líneas del contorno (polilínea o polígono)
     if close && n ≥ 3
